@@ -53,3 +53,16 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# RIPTA data and generated outputs
+data/
+outputs/
+*.csv
+*.rds
+*.xlsx
+*.parquet
+
+# RStudio files
+.Rhistory
+.RData
+.Rproj.user/
