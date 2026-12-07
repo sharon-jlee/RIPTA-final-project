@@ -1,0 +1,69 @@
+#loads the January RIPTA dataset
+load_data <- function() {
+  data <- read_csv(
+    "data/otp_simulated_january.csv",
+    locale = locale(tz = "America/New_York"))
+  return(data)
+}
+
+#checking if the data is valid for this project
+validate_data <- function(data) {
+  required_columns <- c("Date", "Route", "Trip", "Direction","Stop",
+                        "Stop.Sequence", "Scheduled.Time","Actual.Arrival.Time",
+                        "Delay.Sec")
+  if (!all(required_columns %in% names(data))) {
+    stop("Missing the required columns")
+  }
+  if (nrow(data) == 0) {
+    stop("The dataset is empty")
+  }
+  if (any(is.na(data[required_columns]))) {
+    stop("Missing values in required columns")
+  }
+  return(TRUE)
+}
+
+#turning each hour into time periods that i pre-determined
+categorize_time <- function(hour) {
+  time_period <- case_when(
+    hour < 6 ~ "Overnight",
+    hour < 10 ~ "Morning",
+    hour < 15 ~ "Mid day",
+    hour < 19 ~ "Afternoon",
+    hour < 24 ~ "Evening"
+  )
+  return(time_period)
+}
+
+#categorizing days as weekday/weekend
+#start each week on Monday so if it's less than 5 it is a weekday, if not
+#it is a weekend
+categorize_day <- function(date) {
+  day <- wday(date, week_start = 1)
+  day_type <- if_else(
+    day <= 5, "Weekday", "Weekend")
+  return(day_type)
+}
+
+#cleaning the data
+clean_data <- function(data) {
+  #using validate_data function
+  validate_data(data)
+  
+  cleaned_data <- data %>%
+    select(date = Date,
+           route = Route,
+           trip = Trip,
+           direction = Direction,
+           stop = Stop,
+           stop_sequence = Stop.Sequence,
+           scheduled_time = Scheduled.Time,
+           actual_time = Actual.Arrival.Time,
+           delay_sec = Delay.Sec) %>%
+    mutate(delay = delay_sec / 60,
+           day = wday(date, label = TRUE, week_start = 1),
+           day_type = categorize_day(date),
+           hour = hour(scheduled_time),
+           time_period = categorize_time(hour))
+  return(cleaned_data)
+}
