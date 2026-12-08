@@ -1,12 +1,10 @@
 #calculating the proportion of bus trips that arrive on time
-
 calculate_reliability <- function(delay, threshold = 5) {
   reliability <- mean(delay <= threshold)
   return(reliability)
 }
 
 #summarizes the reliability of a trip based on some variables
-
 summarize_reliability <- function(data, group_vars, threshold = 5) {
   results <- data %>%
     group_by(across(all_of(group_vars))) %>%
