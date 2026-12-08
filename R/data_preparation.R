@@ -67,3 +67,32 @@ clean_data <- function(data) {
            time_period = categorize_time(hour))
   return(cleaned_data)
 }
+
+#want to convert data points from one row per recorded time to 
+#one row per bus ride (entirety of bus trips)
+create_trip_data <- function(data) {
+  
+  trip_data <- data %>%
+    arrange(stop_sequence) %>%
+    group_by(date, route, trip, direction) %>%
+    summarize(
+      start_time = first(scheduled_time),
+      end_time = last(scheduled_time),
+      start_stop = first(stop),
+      end_stop = last(stop),
+      start_delay = first(delay),
+      end_delay = last(delay),
+      n_timepoints = n()
+    ) %>%
+    ungroup() %>%
+    mutate(
+      delay_change = end_delay - start_delay,
+      delay = end_delay,
+      hour = hour(start_time),
+      day = wday(date, label = TRUE, week_start = 1),
+      day_type = categorize_day(date),
+      time_period = categorize_time(hour)
+    )
+  
+  return(trip_data)
+}
