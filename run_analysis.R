@@ -72,3 +72,6 @@ plot_reliability(day_type_results, "day_type")
 
 #plotting reliability based on which day of the week
 plot_reliability(day_results, "day")
+
+#plotting the delays of trips in a boxplot
+plot_delays(trip_data)
