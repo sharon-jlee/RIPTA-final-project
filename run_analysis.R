@@ -3,6 +3,7 @@ library(lubridate)
 
 source("R/data_preparation.R")
 source("R/visualizations.R")
+source("R/schedule_model.R")
 
 #loading in the data
 raw_data <- load_data()
@@ -75,3 +76,13 @@ plot_reliability(day_results, "day")
 
 #plotting the delays of trips in a boxplot
 plot_delays(trip_data)
+
+#splitting the data into training and testing
+split <- split_data(trip_data, as.Date("2024-01-24"))
+
+training <- split$training
+testing <- split$testing
+
+#calculating recommended schedule adjustments
+recommendations <- recommend_buffer(training)
+print(recommendations)
