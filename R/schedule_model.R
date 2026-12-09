@@ -29,3 +29,15 @@ recommend_buffer <- function(data, target = 0.80,
       buffer = pmin(buffer, max_buffer))
   return(recommendations)
 }
+
+#apply the recommended schedule adjustments
+adjust_schedule <- function(data, recommendations) {
+  adjusted_data <- data %>%
+    left_join(recommendations,
+              by = c("route", "direction","time_period", "day_type")) %>%
+    mutate(has_recommendation = !is.na(buffer),
+           #coalesce function replaces missing buffer values with 0
+           buffer = coalesce(buffer, 0),
+      adjusted_delay = delay - buffer)
+  return(adjusted_data)
+}
