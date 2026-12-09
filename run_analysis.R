@@ -2,6 +2,7 @@ library(tidyverse)
 library(lubridate)
 
 source("R/data_preparation.R")
+source("R/visualizations.R")
 
 #loading in the data
 raw_data <- load_data()
@@ -55,3 +56,19 @@ worst_groups <- combined_results %>%
   head(5)
 
 print(worst_groups)
+
+#had to add this so bars in the bar graph are chronological (not alphabetical)
+time_results <- time_results %>%
+  mutate(time_period = factor(
+    time_period,
+    levels = c("Overnight", "Morning", "Mid day",
+               "Afternoon", "Evening")))
+
+#plotting reliability based on what time of day
+plot_reliability(time_results, "time_period")
+
+#plotting reliability based on weekday vs weekend
+plot_reliability(day_type_results, "day_type")
+
+#plotting reliability based on which day of the week
+plot_reliability(day_results, "day")
