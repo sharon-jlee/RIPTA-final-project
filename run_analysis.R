@@ -90,3 +90,7 @@ print(recommendations)
 #schedule adjustments to testing data based on recommendations
 adjusted_data <- adjust_schedule(testing, recommendations)
 head(adjusted_data)
+
+#evaluate the schedule adjustments
+evaluation <- evaluate_adjustment(adjusted_data)
+print(evaluation)

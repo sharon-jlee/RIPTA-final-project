@@ -41,3 +41,15 @@ adjust_schedule <- function(data, recommendations) {
       adjusted_delay = delay - buffer)
   return(adjusted_data)
 }
+
+#evaluating reliability before and after schedule is adjusted
+evaluate_adjustment <- function(data, threshold = 5) {
+  results <- data %>%
+    summarize(
+      n_trips = n(),
+      original_reliability = calculate_reliability(delay, threshold),
+      adjusted_reliability = calculate_reliability(adjusted_delay, threshold),
+      improvement = adjusted_reliability - original_reliability,
+      average_buffer = mean(buffer))
+  return(results)
+}
