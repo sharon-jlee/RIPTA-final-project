@@ -53,3 +53,12 @@ evaluate_adjustment <- function(data, threshold = 5) {
       average_buffer = mean(buffer))
   return(results)
 }
+
+#want to compare different reliability levels (currently at 80%)
+compare_scenarios <- function(training, testing, target) {
+  recommendations <- recommend_buffer(training, target = target)
+  adjusted <- adjust_schedule(testing, recommendations)
+  results <- evaluate_adjustment(adjusted) %>%
+    mutate(target = target)
+  return(results)
+}
