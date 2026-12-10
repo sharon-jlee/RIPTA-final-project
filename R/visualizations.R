@@ -22,3 +22,20 @@ plot_delays <- function(data) {
       y = "Delay (minutes)") +
     theme_minimal()
 }
+
+#plot to compare reliability before and after schedule is adjusted
+plot_adjustment <- function(data) {
+  plot_data <- tibble(
+    schedule = c("Original", "Adjusted"),
+    reliability = c(data$original_reliability,
+                    data$adjusted_reliability))
+
+  ggplot(plot_data, aes(x = schedule, y = reliability)) +
+    geom_col(fill = "blue") +
+    scale_y_continuous(labels = scales::label_percent(),
+                       limits = c(0, 1)) +
+    labs(title = "Reliability Before and After Schedule Adjustments",
+         x = "Schedule",
+         y = "Rate of On-Time") +
+    theme_minimal()
+}

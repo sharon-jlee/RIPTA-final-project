@@ -96,16 +96,17 @@ evaluation <- evaluate_adjustment(adjusted_data)
 print(evaluation)
 
 #comparing different reliability levels (75/80/90) from R/schedule_model.R
-
 test_75 <- compare_scenarios(training, testing, 0.75)
 test_80 <- compare_scenarios(training, testing, 0.80)
 test_90 <- compare_scenarios(training, testing, 0.90)
 
 #combines the results 
-
 test_results <- bind_rows(
   test_75,
   test_80,
   test_90
 )
 print(test_results)
+
+#visualization of schedule adjustments
+print(plot_adjustment(evaluation))
