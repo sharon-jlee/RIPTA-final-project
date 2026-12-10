@@ -20,7 +20,7 @@ recommend_buffer <- function(data, target = 0.80,
     group_by(route, direction, time_period, day_type) %>%
     summarize(
       n_trips = n(),
-      target_delay = quantile(delay, target, type = 1)) %>%
+      target_delay = quantile(delay, target, type = 1, names = FALSE)) %>%
     ungroup() %>%
     filter(n_trips >= min_trips) %>%
     mutate(
