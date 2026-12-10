@@ -39,3 +39,19 @@ plot_adjustment <- function(data) {
          y = "Rate of On-Time") +
     theme_minimal()
 }
+
+#visualization for the trade-off between reliability and added time based on
+#recommendations
+plot_scenarios <- function(data) {
+  ggplot(data, aes(x = average_buffer,
+                   y = adjusted_reliability)) +
+    geom_line(color = "blue") +
+    geom_point(color = "blue", size = 3) +
+    #vjust positions the labels above each respective reliability point
+    geom_text(aes(label = scales::percent(target)), vjust = -1) +
+    scale_y_continuous(labels = scales::label_percent()) +
+    labs(title = "Trade-Off between Reliability and Added Time",
+         x = "Average Additional Minutes Added",
+         y = "Reliability") +
+    theme_minimal()
+}

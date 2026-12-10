@@ -110,3 +110,6 @@ print(test_results)
 
 #visualization of schedule adjustments
 print(plot_adjustment(evaluation))
+
+#compare schedule adjustment scenarios
+print(plot_scenarios(test_results))
