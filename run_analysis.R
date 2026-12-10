@@ -113,3 +113,10 @@ print(plot_adjustment(evaluation))
 
 #compare schedule adjustment scenarios
 print(plot_scenarios(test_results))
+
+#identify route groups that need the most schedule adjustments
+#sorting from largest to smallest buffer
+largest_adjustments <- recommendations %>%
+  arrange(desc(buffer), desc(target_delay)) %>%
+  head(10)
+print(largest_adjustments)
