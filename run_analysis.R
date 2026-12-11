@@ -190,3 +190,24 @@ raw_data <- load_data()
 
 #run the entire RIPTA analysis
 results <- analysis(raw_data, as.Date("2024-01-24"))
+
+#before combining all visualizations make time-period chronological
+time_results <- results$time_results %>%
+  mutate(time_period = factor(
+    time_period,
+    levels = c("Overnight", "Morning", "Mid day",
+               "Afternoon", "Evening")))
+
+#visualize reliability
+print(plot_reliability(time_results, "time_period"))
+print(plot_reliability(results$day_type_results, "day_type"))
+print(plot_reliability(results$day_results, "day"))
+
+#visualize delay
+print(plot_delays(results$trip_data))
+
+#visualize schedule adjustment
+print(plot_adjustment(results$evaluation))
+
+#visualize the reliability
+print(plot_scenarios(results$test_results))
