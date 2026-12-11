@@ -189,7 +189,8 @@ analysis <- function(raw_data, cutoff, target = 0.80) {
 raw_data <- load_data()
 
 #run the entire RIPTA analysis
-results <- analysis(raw_data, as.Date("2024-01-24"))
+#after testing just january, changed the dataset to go up to april
+results <- analysis(raw_data, as.Date("2024-04-30"))
 
 #before combining all visualizations make time-period chronological
 time_results <- results$time_results %>%
@@ -211,3 +212,13 @@ print(plot_adjustment(results$evaluation))
 
 #visualize the reliability
 print(plot_scenarios(results$test_results))
+
+#checks to make sure functions all work properly and data wasn't lost
+#no trips were lost when data was split
+nrow(results$training) + nrow(results$testing) == nrow(results$trip_data)
+
+#training and testing dates/data are separate
+max(results$training$date) < min(results$testing$date)
+
+#buffers are between 0-10 inclusive
+all(results$recommendations$buffer >= 0 & results$recommendations$buffer <= 10)

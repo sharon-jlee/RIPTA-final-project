@@ -1,7 +1,8 @@
-#loads the January RIPTA dataset
+#loads the RIPTA dataset
+#after testing for just january loaded the whole dataset
 load_data <- function() {
   data <- read_csv(
-    "data/otp_simulated_january.csv",
+    "data/otp_simulated.csv",
     locale = locale(tz = "America/New_York"))
   return(data)
 }
