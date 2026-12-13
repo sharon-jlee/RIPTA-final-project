@@ -1,6 +1,23 @@
-#the main function that runs the entire RIPTA reliability analysis
+#' run the RIPTA analysis
+#'
+#' @description connects data preparation, reliability analysis, schedule 
+#' recommendations, and schedule evaluation into one reusable function
+#'
+#' @param raw_data data frame containing original RIPTA observations.
+#' @param cutoff date separating training and testing observations.
+#' @param target proportion for desired reliability in the main schedule 
+#' adjustment default is 0.80
+#'
+#' @return list with trip_data, route_results, time_results, day_results, 
+#' day_type_results, combined_results, worst_groups, training, testing,
+#' recommendations, adjusted_data, evaluation, test_results,
+#' and largest_adjustments
+#'
+#' @examples
+#' raw_data <- load_data()
+#' results <- analysis(raw_data, as.Date("2024-04-30"))
+#' results$evaluation
 analysis <- function(raw_data, cutoff, target = 0.80) {
-  #prepping the data
   cleaned_data <- clean_data(raw_data)
   trip_data <- create_trip_data(cleaned_data)
   

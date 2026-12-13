@@ -1,5 +1,11 @@
-#loads the RIPTA dataset
-#after testing for just january loaded the whole dataset
+#' load RIPTA data
+#'
+#' @description this function loads the entire January-May RIPTA dataset
+#'
+#' @return df that contains the original timepoint observations
+#'
+#' @examples
+#' raw_data <- load_data()
 load_data <- function() {
   data <- read_csv(
     "data/otp_simulated.csv",
@@ -7,7 +13,18 @@ load_data <- function() {
   return(data)
 }
 
-#checking if the data is valid for this project
+#' validate RIPTA data
+#'
+#' @description checks whether the dataset contains the required
+#' columns, observations, and no missing required values
+#'
+#' @param data is a data frame containing the original RIPTA data
+#'
+#' @return TRUE if the dataset passes the checks
+#' stops with an error if a check fails
+#'
+#' @examples
+#' validate_data(raw_data)
 validate_data <- function(data) {
   required_columns <- c("Date", "Route", "Trip", "Direction","Stop",
                         "Stop.Sequence", "Scheduled.Time","Actual.Arrival.Time",
@@ -24,7 +41,17 @@ validate_data <- function(data) {
   return(TRUE)
 }
 
-#turning each hour into time periods that i pre-determined
+#' categorize the time of day
+#'
+#' @description categorizes hours into five different time periods
+#'
+#' @param hour vector of hours from 0 to 23
+#'
+#' @return character vector containing Overnight, Morning,
+#' Mid day, Afternoon, or Evening
+#'
+#' @examples
+#' categorize_time(c(3, 8, 12, 16, 21))
 categorize_time <- function(hour) {
   time_period <- case_when(
     hour < 6 ~ "Overnight",
@@ -36,9 +63,16 @@ categorize_time <- function(hour) {
   return(time_period)
 }
 
-#categorizing days as weekday/weekend
-#start each week on Monday so if it's less than 5 it is a weekday, if not
-#it is a weekend
+#' categorize the day type
+#'
+#' @description determines whether a date is a weekday or weekend
+#'
+#' @param date a cector of date values
+#'
+#' @return character vector containing Weekday or Weekend
+#'
+#' @examples
+#' categorize_day(as.Date("2024-01-01"))
 categorize_day <- function(date) {
   day <- wday(date, week_start = 1)
   day_type <- if_else(
@@ -46,7 +80,20 @@ categorize_day <- function(date) {
   return(day_type)
 }
 
-#cleaning the data
+#' cleaning RIPTA data
+#'
+#' @description validates the data, chooses relevant columns,
+#' converts delays into minutes, and categorizes observations
+#' by time of day and day type
+#'
+#' @param data data frame containing the original RIPTA data
+#'
+#' @return df containing date, route, trip, direction,
+#' stop, stop_sequence, scheduled_time, actual_time,
+#' delay_sec, delay, day, day_type, hour, and time_period
+#'
+#' @examples
+#' cleaned_data <- clean_data(raw_data)
 clean_data <- function(data) {
   #using validate_data function
   validate_data(data)
@@ -69,8 +116,19 @@ clean_data <- function(data) {
   return(cleaned_data)
 }
 
-#want to convert data points from one row per recorded time to 
-#one row per bus ride (entirety of bus trips)
+#' transform timepoint observations into trips
+#'
+#' @description groups the timepoint observations into individual
+#' bus trips and calculates starting and ending delays
+#'
+#' @param data df of cleaned timepoint observations
+#'
+#' @return df with a row per trip, date, route, trip, direction, start_time, 
+#' end_time, start_stop, end_stop, start_delay, end_delay, n_timepoints,
+#' delay_change, delay, hour, day, day_type, and time_period
+#'
+#' @examples
+#' trip_data <- create_trip_data(cleaned_data)
 create_trip_data <- function(data) {
   
   trip_data <- data %>%

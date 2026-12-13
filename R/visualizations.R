@@ -1,4 +1,16 @@
-#reliability bar graph
+#' plot reliability
+#'
+#' @description creates a bar graph comparing reliability
+#' across a selected variable
+#'
+#' @param data df containing summarized reliability statistics
+#' @param group_var chr specifying the grouping column.
+#'
+#' @return ggplot bar graph of on-time rates
+#'
+#' @examples
+#' plot_reliability(time_results, "time_period")
+#' plot_reliability(day_type_results, "day_type")
 plot_reliability <- function(data, group_var) {
   ggplot(data, aes(x = .data[[group_var]], 
                    y = on_time_rate)) +
@@ -10,7 +22,17 @@ plot_reliability <- function(data, group_var) {
     theme_minimal()
 }
 
-#boxplot to show delays
+#' plot delay distributions
+#'
+#' @description creates boxplots comparing trip delays
+#' across different times of day
+#'
+#' @param data df with trip-level delays and time periods
+#'
+#' @return a ggplot boxplot of delays in minutes
+#'
+#' @examples
+#' plot_delays(trip_data)
 plot_delays <- function(data) {
   ggplot(data, aes(x = time_period, y = delay)) +
     geom_boxplot(fill = "red") +
@@ -23,7 +45,17 @@ plot_delays <- function(data) {
     theme_minimal()
 }
 
-#plot to compare reliability before and after schedule is adjusted
+#' plot schedule adjustment results
+#'
+#' @description compares original and adjusted reliability
+#' after applying recommended schedule buffers.
+#'
+#' @param data df with original_reliability and adjusted_reliability.
+#'
+#' @return ggplot bar graph comparing the two reliability rates
+#'
+#' @examples
+#' plot_adjustment(results$evaluation)
 plot_adjustment <- function(data) {
   plot_data <- tibble(
     schedule = c("Original", "Adjusted"),
@@ -40,8 +72,17 @@ plot_adjustment <- function(data) {
     theme_minimal()
 }
 
-#visualization for the trade-off between reliability and added time based on
-#recommendations
+#' plot schedule adjustment scenarios
+#'
+#' @description visualizes the trade-off between reliability
+#' and additional scheduled minutes across different target %s
+#'
+#' @param data df containing average_buffer, adjusted_reliability, and target
+#'
+#' @return ggplot line and point graph comparing the scenarios
+#'
+#' @examples
+#' plot_scenarios(results$test_results)
 plot_scenarios <- function(data) {
   ggplot(data, aes(x = average_buffer,
                    y = adjusted_reliability)) +
