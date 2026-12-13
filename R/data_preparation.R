@@ -15,8 +15,8 @@ load_data <- function() {
 
 #' validate RIPTA data
 #'
-#' @description checks whether the dataset contains the required
-#' columns, observations, and no missing required values
+#' @description checks whether the dataset contains the required columns, 
+#' has observations, and has no missing required values or duplicate timepoints
 #'
 #' @param data is a data frame containing the original RIPTA data
 #'
@@ -37,6 +37,11 @@ validate_data <- function(data) {
   }
   if (any(is.na(data[required_columns]))) {
     stop("Missing values in required columns")
+  }
+  #check for duplicate timepoints
+  if (anyDuplicated(data[c("Date", "Route", "Trip",
+                           "Stop.Sequence")]) > 0) {
+    stop("Duplicate timepoints found")
   }
   return(TRUE)
 }
