@@ -61,3 +61,73 @@ max(results$training$date) < min(results$testing$date)
 
 #buffers are between 0-10 inclusive
 all(results$recommendations$buffer >= 0 & results$recommendations$buffer <= 10)
+
+#creating a folder to store results (from ta example)
+dir.create("outputs", showWarnings = FALSE)
+
+#reliability results
+write_csv(results$route_results,
+          "outputs/route_results.csv")
+
+write_csv(results$time_results,
+          "outputs/time_results.csv")
+
+write_csv(results$day_results,
+          "outputs/day_results.csv")
+
+write_csv(results$day_type_results,
+          "outputs/day_type_results.csv")
+
+write_csv(results$worst_groups,
+          "outputs/worst_groups.csv")
+
+#schedule adjustment results
+write_csv(results$recommendations,
+          "outputs/recommendations.csv")
+
+write_csv(results$evaluation,
+          "outputs/evaluation.csv")
+
+write_csv(results$test_results,
+          "outputs/test_results.csv")
+
+write_csv(results$largest_adjustments,
+          "outputs/largest_adjustments.csv")
+
+#reliability visualizations
+ggsave(
+  "outputs/time_reliability.png",
+  plot = plot_reliability(time_results, "time_period"),
+  width = 8, height = 5
+)
+
+ggsave(
+  "outputs/day_reliability.png",
+  plot = plot_reliability(results$day_results, "day"),
+  width = 8, height = 5
+)
+
+ggsave(
+  "outputs/weekday_weekend.png",
+  plot = plot_reliability(results$day_type_results, "day_type"),
+  width = 8, height = 5
+)
+
+ggsave(
+  "outputs/delay_distribution.png",
+  plot = plot_delays(results$trip_data),
+  width = 8, height = 5
+)
+
+#schedule adjustment visualizations
+ggsave(
+  "outputs/schedule_adjustment.png",
+  plot = plot_adjustment(results$evaluation),
+  width = 8, height = 5
+)
+
+ggsave(
+  "outputs/scenario_comparison.png",
+  plot = plot_scenarios(results$test_results),
+  width = 8, height = 5
+)
